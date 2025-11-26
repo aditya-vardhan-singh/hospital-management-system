@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Patient Dashboard</h3>
+
+<h5>Your Upcoming Appointments</h5>
+<ul>
+    {% for a in upcoming %}
+    <li>{{ a.date }} - {{ a.time }} ({{ a.doctor.name }})</li>
+    {% endfor %}
+</ul>
+
+<h5 class="mt-3">Departments Available</h5>
+<ul>
+    {% for d in departments %}
+    <li>{{ d.name }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

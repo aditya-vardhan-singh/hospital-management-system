@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Add Patient</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" name="name" class="form-control" placeholder="Patient Name" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input id="age" name="age" type="number" class="form-control" placeholder="Age" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="gender" class="form-label">Gender</label>
+        <select id="gender" name="gender" class="form-control">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <input id="phone" name="phone" class="form-control" placeholder="Phone Number" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" name="email" type="email" class="form-control" placeholder="Email Address" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input id="password" name="password" type="password" class="form-control" placeholder="Password" required>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Add Patient</button>
+</form>
+{% endblock %}

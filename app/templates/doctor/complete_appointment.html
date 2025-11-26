@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Complete Appointment</h3>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">Patient: {{ appointment.patient.name }}</h5>
+        <p class="card-text">Date: {{ appointment.date }} | Time: {{ appointment.time }}</p>
+    </div>
+</div>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="diagnosis" class="form-label">Diagnosis</label>
+        <textarea id="diagnosis" name="diagnosis" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="prescription" class="form-label">Prescription</label>
+        <textarea id="prescription" name="prescription" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="notes" class="form-label">Notes</label>
+        <textarea id="notes" name="notes" class="form-control" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Complete Appointment</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Appointment History</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ap in appointments %}
+        <tr>
+            <td>{{ ap.date }}</td>
+            <td>{{ ap.time }}</td>
+            <td>{{ ap.doctor.name }}</td>
+            <td>
+                <span
+                    class="badge bg-{{ 'success' if ap.status == 'Completed' else 'warning' if ap.status == 'Booked' else 'danger' }}">
+                    {{ ap.status }}
+                </span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

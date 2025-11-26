@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+
+<div class="row mt-3">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Total Doctors: {{ total_doctors }}</h5>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Total Patients: {{ total_patients }}</h5>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm">
+            <h5>Total Appointments: {{ total_appointments }}</h5>
+        </div>
+    </div>
+</div>
+{% endblock %}

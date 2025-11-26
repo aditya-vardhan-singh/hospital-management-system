@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Book Appointment with {{ doctor.name }}</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="date" class="form-label">Date</label>
+        <input id="date" name="date" type="date" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="time" class="form-label">Time</label>
+        <input id="time" name="time" type="time" class="form-control" required>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Book Now</button>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Add Department</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Department Name</label>
+        <input id="name" name="name" class="form-control" placeholder="e.g. Cardiology" required>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Add Department</button>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>My Treatment History</h3>
+
+<table class="table table-bordered">
+<thead>
+<tr>
+    <th>Date</th>
+    <th>Doctor</th>
+    <th>Diagnosis</th>
+    <th>Prescription</th>
+    <th>Notes</th>
+</tr>
+</thead>
+
+<tbody>
+{% for t in treatments %}
+<tr>
+    <td>{{ t.appointment.date }}</td>
+    <td>{{ t.appointment.doctor.name }}</td>
+    <td>{{ t.diagnosis }}</td>
+    <td>{{ t.prescription }}</td>
+    <td>{{ t.notes }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

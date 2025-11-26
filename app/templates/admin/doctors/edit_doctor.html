@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Doctor</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" name="name" class="form-control" placeholder="Doctor name" value="{{ doctor.name if doctor }}"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label for="specialization" class="form-label">Specialization</label>
+        <input id="specialization" name="specialization" class="form-control" placeholder="e.g. Cardiology"
+            value="{{ doctor.specialization if doctor }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="availability" class="form-label">Availability</label>
+        <input id="availability" name="availability" class="form-control" placeholder="e.g. 9AM-5PM"
+            value="{{ doctor.availability if doctor }}" required>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Save</button>
+</form>
+{% endblock %}

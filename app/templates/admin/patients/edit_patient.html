@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Patient</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input id="name" name="name" class="form-control" value="{{ patient.name }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input id="age" name="age" type="number" class="form-control" value="{{ patient.age }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="gender" class="form-label">Gender</label>
+        <select id="gender" name="gender" class="form-control">
+            <option value="Male" {% if patient.gender=='Male' %}selected{% endif %}>Male</option>
+            <option value="Female" {% if patient.gender=='Female' %}selected{% endif %}>Female</option>
+            <option value="Other" {% if patient.gender=='Other' %}selected{% endif %}>Other</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="phone" class="form-label">Phone</label>
+        <input id="phone" name="phone" class="form-control" value="{{ patient.phone }}" required>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Update Patient</button>
+</form>
+{% endblock %}

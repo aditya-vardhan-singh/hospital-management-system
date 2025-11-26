@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Departments</h3>
+
+<a href="{{ url_for('admin.add_department') }}" class="btn btn-primary mb-3">Add Department</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dept in departments %}
+        <tr>
+            <td>{{ dept.name }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_department', id=dept.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{{ url_for('admin.delete_department', id=dept.id) }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

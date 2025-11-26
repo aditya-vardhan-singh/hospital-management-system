@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Update Availability</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label for="availability" class="form-label">Availability</label>
+        <input id="availability" name="availability" class="form-control" value="{{ doctor.availability }}"
+            placeholder="e.g. Mon-Fri 9AM-5PM" required>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Update Availability</button>
+</form>
+{% endblock %}

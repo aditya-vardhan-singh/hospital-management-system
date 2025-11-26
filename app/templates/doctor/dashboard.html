@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Doctor Dashboard</h3>
+
+<h5 class="mt-3">Today's Appointments</h5>
+<ul>
+    {% for a in todays_appointments %}
+    <li>{{ a.time }} - {{ a.patient.name }} ({{ a.status }})</li>
+    {% endfor %}
+</ul>
+
+<h5 class="mt-4">Patients Assigned</h5>
+<ul>
+    {% for p in patients %}
+    <li>{{ p.name }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

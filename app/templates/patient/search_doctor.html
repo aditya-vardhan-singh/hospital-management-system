@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Search Doctors</h3>
+
+<form method="POST" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="specialization" class="form-control"
+            placeholder="Search by Specialization (e.g. Cardiology)">
+        <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+</form>
+
+{% if doctors %}
+<div class="list-group">
+    {% for doctor in doctors %}
+    <a href="{{ url_for('patient.doctor_profile', doctor_id=doctor.id, patient_id=patient_id) }}"
+        class="list-group-item list-group-item-action">
+        <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ doctor.name }}</h5>
+            <small>{{ doctor.specialization }}</small>
+        </div>
+        <p class="mb-1">Availability: {{ doctor.availability }}</p>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

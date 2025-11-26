@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Search Patients</h3>
+
+<form method="GET" class="row mb-3">
+    <div class="col-md-6">
+        <input name="query" class="form-control" placeholder="Search by name, ID or contact">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+{% if patients %}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in patients %}
+        <tr><td>{{ p.name }}</td><td>{{ p.email }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

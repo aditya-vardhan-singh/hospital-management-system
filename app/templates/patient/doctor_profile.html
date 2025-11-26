@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Doctor Profile</h3>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">{{ doctor.name }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">{{ doctor.specialization }}</h6>
+        <p class="card-text">Availability: {{ doctor.availability }}</p>
+
+        <a href="{{ url_for('patient.book_appointment', doctor_id=doctor.id, patient_id=patient_id) }}"
+            class="btn btn-primary">Book Appointment</a>
+    </div>
+</div>
+{% endblock %}

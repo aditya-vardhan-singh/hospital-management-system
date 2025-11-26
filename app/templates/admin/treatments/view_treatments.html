@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Treatments</h3>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Diagnosis</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for treatment in treatments %}
+        <tr>
+            <td>{{ treatment.patient.name }}</td>
+            <td>{{ treatment.doctor.name }}</td>
+            <td>{{ treatment.diagnosis }}</td>
+            <td>{{ treatment.date.strftime('%Y-%m-%d') if treatment.date else 'N/A' }}</td>
+            <td>
+                <a href="{{ url_for('admin.delete_treatment', id=treatment.id) }}"
+                    class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
